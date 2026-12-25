@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#f4f6fb;display:grid;place-items:center;min-height:100vh;margin:0}
+  .card{background:#fff;padding:2rem;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);width:min(360px,90vw)}
+  h1{margin:0 0 .25rem;font-size:1.5rem} p{color:#666;margin:0 0 1.25rem}
+  label{display:block;font-size:.9rem;margin:.9rem 0 .3rem}
+  input{width:100%;box-sizing:border-box;padding:.7rem;border:1px solid #ccd;border-radius:8px}
+  button{width:100%;margin-top:1.2rem;padding:.75rem;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+  #msg{margin-top:1rem;font-size:.9rem} .hint{margin-top:1rem;font-size:.8rem;color:#888}
+</style>
+</head>
+<body>
+  <form class="card" id="form">
+    <h1>Welcome back</h1>
+    <p>Sign in to your account</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" required placeholder="you@example.com">
+    <label for="password">Password</label>
+    <input id="password" type="password" required placeholder="Your password">
+    <button type="submit">Sign in</button>
+    <div id="msg"></div>
+    <div class="hint">Demo account: demo@example.com / demo1234</div>
+  </form>
+<script>
+document.getElementById('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const res = await fetch('/login', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ email: email.value, password: password.value }) });
+  const data = await res.json();
+  msg.textContent = data.message;
+  msg.style.color = res.ok ? 'green' : 'crimson';
+});
+</script>
+</body>
+</html>
