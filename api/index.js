@@ -3,7 +3,9 @@ const path = require('path');
 const DEMO_EMAIL = 'demo@example.com';
 const DEMO_PASSWORD = 'demo1234';
 module.exports = (req, res) => {
-  if (req.method === 'POST' && req.url.startsWith('/login')) {
+  // Vercel rewrites every path to /api/index.js, so req.url may not be
+  // /login anymore. Login is the only POST this demo handles.
+  if (req.method === 'POST') {
     let body = '';
     req.on('data', c => body += c);
     req.on('end', () => {
